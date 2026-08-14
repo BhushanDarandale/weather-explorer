@@ -1,0 +1,14 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: weather-explorer-backend
+
+open-meteo:
+  geocoding-url: https://geocoding-api.open-meteo.com/v1
+  forecast-url: https://api.open-meteo.com/v1
+
+app:
+  cors:
+    allowed-origins: ${APP_CORS_ALLOWED_ORIGINS:http://localhost:5173}
