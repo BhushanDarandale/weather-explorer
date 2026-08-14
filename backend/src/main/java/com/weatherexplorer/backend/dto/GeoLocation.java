@@ -1,10 +1,11 @@
 package com.weatherexplorer.backend.dto;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 public record GeoLocation(
         String name,
-        double lat,
-        double lon,
-        String country,
-        String state
+        double latitude,
+        double longitude,
+        @JsonProperty("country_code") String countryCode
 ) {
 }

@@ -57,9 +57,9 @@
   justify-content: space-between;
 }
 
-.weather-card-header img {
-  width: 56px;
-  height: 56px;
+.weather-icon {
+  font-size: 40px;
+  line-height: 1;
 }
 
 .temperature {

@@ -8,7 +8,7 @@ import org.springframework.web.client.RestClient;
 public class RestClientConfig {
 
     @Bean
-    public RestClient openWeatherRestClient() {
+    public RestClient openMeteoRestClient() {
         return RestClient.create();
     }
 }

@@ -15,7 +15,7 @@
     <artifactId>backend</artifactId>
     <version>0.1.0</version>
     <name>weather-explorer-backend</name>
-    <description>Spring Boot backend proxying the OpenWeatherMap public API</description>
+    <description>Spring Boot backend proxying the Open-Meteo public API</description>
 
     <properties>
         <java.version>21</java.version>

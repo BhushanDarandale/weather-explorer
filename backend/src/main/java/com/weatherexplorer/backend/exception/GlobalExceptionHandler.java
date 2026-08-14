@@ -23,9 +23,4 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ApiError> handleUpstreamApi(UpstreamApiException ex) {
         return ResponseEntity.status(HttpStatus.BAD_GATEWAY).body(new ApiError(ex.getMessage()));
     }
-
-    @ExceptionHandler(IllegalStateException.class)
-    public ResponseEntity<ApiError> handleIllegalState(IllegalStateException ex) {
-        return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(new ApiError(ex.getMessage()));
-    }
 }

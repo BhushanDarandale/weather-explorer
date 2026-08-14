@@ -3,6 +3,20 @@ import './App.css'
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8080'
 
+const WEATHER_ICONS = {
+  'clear-day': '☀️',
+  'clear-night': '🌙',
+  'partly-cloudy-day': '⛅',
+  'partly-cloudy-night': '☁️',
+  cloudy: '☁️',
+  fog: '🌫️',
+  drizzle: '🌦️',
+  rain: '🌧️',
+  snow: '❄️',
+  thunderstorm: '⛈️',
+  unknown: '🌡️',
+}
+
 function WeatherCard({ weather }) {
   return (
     <div className="weather-card">
@@ -12,10 +26,9 @@ function WeatherCard({ weather }) {
           {weather.country ? `, ${weather.country}` : ''}
         </h2>
         {weather.icon && (
-          <img
-            src={`https://openweathermap.org/img/wn/${weather.icon}@2x.png`}
-            alt={weather.description}
-          />
+          <span className="weather-icon" role="img" aria-label={weather.description}>
+            {WEATHER_ICONS[weather.icon] ?? WEATHER_ICONS.unknown}
+          </span>
         )}
       </div>
       <p className="temperature">{Math.round(weather.temperatureC)}°C</p>
@@ -75,7 +88,7 @@ function App() {
     <main className="app">
       <h1>Weather Explorer</h1>
       <p className="subtitle">
-        A React + Spring Boot app exploring the OpenWeatherMap public API.
+        A React + Spring Boot app exploring the Open-Meteo public API.
       </p>
 
       <form onSubmit={handleSubmit} className="search-form">
